@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+    
+    <title>Electro Fix</title>
+</head>
+<body>
+<!-- HEADER SECTION -->
+        <header class="header">
+            <!-- HEADER TITLE -->
+            <div class="header__title">
+                <h1 class="title">Electro Fix</h1>
+                <h2 class="subtitle">Taller de reparaciones</h2>
+            </div>
+            <nav class="nav__computer">
+                <button class="nav__item-computer home__option-computer active__filter">Inicio</button>
+                <button class="nav__item-computer inventory__option-computer">Inventario</button>
+                <button class="nav__item-computer ticket__option-computer">Ticket</button>
+            </nav>
+            <!-- HEADER NAV -->
+            <button class="menu__button">
+                <span class="material-symbols-outlined">
+                    menu
+                </span>
+            </button>
+        </header>
+        <nav class="nav hidden">
+                <button class="nav__item home__option">Inicio</button>
+                <button class="nav__item inventory__option">Inventario</button>
+                <button class="nav__item ticket__option">Ticket</button>
+        </nav>
+
+        <!-- MAIN SECTION -->
+        <main class="main">
+            <!-- HOME SECTION -->
+            <section class="home">
+                <h3 class="section__title">Equipos en el taller</h3>
+                <div class="section">
+                    <table class="home__table">
+                        <thead class="text__title">
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Modelo</th>
+                                <th>Falla/Error</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody class="home__table-ticket">
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="section__title">Repuestos con stock crítico</h3>
+                <div class="section">
+                    <table class="home__table">
+                        <thead class="text__title">
+                            <tr>
+                                <th>Cod.</th>
+                                <th>Nombre</th>
+                                <th>Stock</th>
+                                <th>Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody class="home__table-inventory">
+                        </tbody>
+                        
+                    </table>
+                </div>
+            </section>
+            
+            <!-- INVENTORY SECTION -->
+            <section class="inventory hidden">
+                <div class="inventory__header">
+                    <h3 class="section__title">Gestion de inventario</h3>
+                    <div class="search__add">
+                        <span class="material-symbols-outlined search__icon">search</span>
+                        <input type="search" class="inventory__input" placeholder="Buscar repuesto">
+                        <span class="material-symbols-outlined add__icon">add</span>
+                    </div>
+                </div>
+
+                <div class="section inventory__section">
+                    <table>
+                        <thead class="text__title">
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Nombre</th>
+                                <th>Stock</th>
+                                <th>Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody class="inventory__table">
+                            
+                        </tbody>
+                    </table>
+                </div>
+
+                <form class="inventory__form form hidden">
+                    <div class="form__header">
+                        <h4 class="form__title">Agregar Nuevo repuesto</h4>
+                        <span class="material-symbols-outlined inventory__close__icon close__icon"> close</span>
+                    </div>
+                    <label for="cod" class="item__title">codigo de serie</label>
+                    <input type="text" class="input__form" id="cod" required>
+                    <label for="name" class="item__title">Nombre del repuesto</label>
+                    <input type="text" class="input__form" id="name" required>
+                    <label for="stock" class="item__title">Cantidad en tock</label>
+                    <input type="number" class="input__form" id="stock" required>
+                    <label for="price" class="item__title">Precio unitario</label>
+                    <input type="number" class="input__form" id="price" required step="0.01">
+                    <button class="add__button">Agregar</button>
+                </form>
+            </section>
+
+            <section class="ticket hidden">
+                <div class="ticket__header-computer">
+                    <div class="ticket__header">
+                        <h3 class="ticket__title">Tickets de reparacion</h3>
+                        <button class="ticket__button">Abrir ticket</button>
+                    </div>
+                    <div class="filter">
+                        <button class="ticket__filter all active__filter">TODOS</button>
+                        <button class="ticket__filter active">ACTIVOS</button>
+                        <button class="ticket__filter record">HISTORIAL</button>
+                    </div>
+                </div>
+                <div class="section ticket__section">
+                    <table>
+                        <thead class="text__title">
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Modelo</th>
+                                <th>Falla/Error</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody class="ticket__table">
+                        </tbody>
+                    </table>
+                </div>
+
+                <form class="ticket__form form hidden">
+                    <div class="form__header">
+                        <h4 class="form__title">Complete el formulario</h4>
+                        <span class="material-symbols-outlined ticket__close__icon close__icon"> close</span>
+                    </div>
+                    <label for="ticket__name" class="item__title">Nombre del cliente</label>
+                    <input type="text" class="input__form" id="ticket__name" required>
+                    <label for="ticket__model" class="item__title">Modelo del equipo</label>
+                    <input type="text" class="input__form" id="ticket__model" required>
+                    <label for="ticket__failure" class="item__title">Falla reportada / codigo de error</label>
+                    <input type="text" class="input__form" id="ticket__failure" required>
+                    <label for="ticket__status" class="item__title">Estado</label>
+                    <select name="status" id="ticket__status" class="menu__status form__menu" required>
+                        <option class="status__option" value="joined">Ingresado</option>
+                        <option class="status__option" value="revision">En revision</option>
+                        <option class="status__option" value="waiting">Esperando repuesto</option>
+                        <option class="status__option" value="repaired">Reparado</option>
+                    </select>
+                    <button class="add__button">Guardar</button>
+                </form>
+            </section>
+
+        </main>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
